@@ -1,98 +1,29 @@
-# Identity Federation & SSO Setup
+# Identity Federation and SSO
 
-## Project Overview
-This project demonstrates **Identity Federation** using **SAML, OAuth2, and OpenID Connect** with **Okta**, enabling seamless **Single Sign-On (SSO)** across multiple applications.
+Trust configuration and sign-in troubleshooting.
 
-## Features
-- **SAML-Based Identity Federation Setup**
-- **OAuth2 & OpenID Connect for Cross-Domain SSO**
-- **User Authentication Flow with Identity Provider (IdP)**
-- **Okta Integration for Federated Authentication**
+**Status: design notes and lab plan.** This repository currently contains documentation only. Executable scripts, deployment configuration, and recorded test results have not been published here.
 
----
+## Engineering approach
 
-## Prerequisites
-- [ ] Okta Developer Account ([Sign up for free](https://developer.okta.com/))
-- [ ] Python 3.x installed
-- [ ] SAML Service Provider (SP) Setup
-- [ ] OAuth2 Client & Secret for OIDC Authentication
+1. For SAML, document the IdP issuer, SP entity ID, ACS URL, signing certificate, and attribute mappings.
+2. Validate signatures, audience, recipient, time conditions, and request correlation using the SP's supported library.
+3. For interactive OIDC sign-in, use Authorization Code with PKCE and validate issuer, audience, signature, expiry, and nonce where applicable.
+4. Treat client credentials as service authorization without user context; it is not user SSO and cannot request OpenID scopes.
+5. Capture sanitized failure evidence for wrong audience, expired certificates, and assignment errors.
 
----
+## Evidence required for a completed lab
 
-## Setup Instructions
+- Sanitized configuration and architecture showing trust boundaries.
+- Reproducible setup steps with actual dependencies and platform prerequisites.
+- Positive and negative test cases with expected and observed results.
+- Troubleshooting notes tied to captured evidence.
+- Rollback or cleanup steps and known limitations.
 
-### 1️⃣ Clone the Repository
-```bash
-git clone https://github.com/yourgithubusername/identity-federation-sso.git
-cd identity-federation-sso
-```
+No production outcomes or completed test runs are claimed by this plan.
 
-### 2️⃣ Install Dependencies
-```bash
-pip install -r requirements.txt
-```
+## Technical reference
 
-### 3️⃣ Configure Environment Variables
-Create a `.env` file in the project root and add:
-```
-OKTA_ORG_URL=https://your-okta-domain.okta.com
-SAML_SP_ENTITY_ID=your_saml_sp_entity_id
-OAUTH2_CLIENT_ID=your_client_id
-OAUTH2_CLIENT_SECRET=your_client_secret
-```
+[Official guidance](https://developer.okta.com/docs/guides/implement-grant-type/clientcreds/main/) informs this design. It does not certify that the planned lab has been implemented.
 
-### 4️⃣ Run the Federation & SSO Setup
-```bash
-python setup_federation.py
-```
-
----
-
-## Example Code
-
-### Setting Up a SAML Authentication Request
-```python
-import requests
-import os
-
-OKTA_ORG_URL = os.getenv("OKTA_ORG_URL")
-SAML_SP_ENTITY_ID = os.getenv("SAML_SP_ENTITY_ID")
-
-saml_request = {
-    "entityId": SAML_SP_ENTITY_ID,
-    "acsUrl": f"{OKTA_ORG_URL}/sso/saml",
-    "nameIdFormat": "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
-}
-
-response = requests.post(f"{OKTA_ORG_URL}/api/v1/authn", json=saml_request)
-print(response.json())
-```
-
-### Performing OAuth2 Authentication
-```python
-import requests
-import os
-
-OKTA_ORG_URL = os.getenv("OKTA_ORG_URL")
-OAUTH2_CLIENT_ID = os.getenv("OAUTH2_CLIENT_ID")
-OAUTH2_CLIENT_SECRET = os.getenv("OAUTH2_CLIENT_SECRET")
-
-def get_oauth2_token():
-    data = {
-        "grant_type": "client_credentials",
-        "client_id": OAUTH2_CLIENT_ID,
-        "client_secret": OAUTH2_CLIENT_SECRET,
-        "scope": "openid profile email"
-    }
-    response = requests.post(f"{OKTA_ORG_URL}/oauth2/v1/token", data=data)
-    return response.json()
-
-print(get_oauth2_token())
-```
-
----
-
-
- 
- 
- 
+[Return to my IAM profile](https://github.com/TechwTre)
