@@ -79,8 +79,8 @@ Screenshots alone do not establish end-to-end behavior. Pair them with the confi
 
 ## Related IAM projects
 
-- [Okta-MFA-SSO](https://github.com/TechwTre/Okta-MFA-SSO)
-- [Passwordless-Auth](https://github.com/TechwTre/Passwordless-Auth)
-- [OAuth2-OpenID-Connect](https://github.com/TechwTre/OAuth2-OpenID-Connect)
+- [Okta-MFA-SSO](https://github.com/TechwithTre/Okta-MFA-SSO)
+- [Passwordless-Auth](https://github.com/TechwithTre/Passwordless-Auth)
+- [OAuth2-OpenID-Connect](https://github.com/TechwithTre/OAuth2-OpenID-Connect)
 
-[Return to Tre Dean's IAM portfolio](https://github.com/TechwTre)
+[Return to Tre Dean's IAM portfolio](https://github.com/TechwithTre)
